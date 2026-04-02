@@ -1,0 +1,103 @@
+.btn-primary {
+  background-color: #2C302E;
+  color: #F9F6F0;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  font-family: 'Manrope', sans-serif;
+  font-weight: 500;
+  transition: transform 0.2s ease;
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  background-color: #1A1A1A;
+}
+
+.btn-primary:active {
+  transform: scale(0.95);
+}
+
+.btn-secondary {
+  background-color: transparent;
+  color: #2C302E;
+  border: 1px solid #2C302E;
+  padding: 0.75rem 1.5rem;
+  font-family: 'Manrope', sans-serif;
+  font-weight: 500;
+  transition: background-color 0.3s ease;
+  cursor: pointer;
+}
+
+.btn-secondary:hover {
+  background-color: #EBE8E0;
+}
+
+.btn-accent {
+  background-color: #C84B31;
+  color: #FFFFFF;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  font-family: 'Manrope', sans-serif;
+  font-weight: 500;
+  transition: background-color 0.3s ease;
+  cursor: pointer;
+}
+
+.btn-accent:hover {
+  background-color: #A63A23;
+}
+
+.book-card {
+  background-color: #FAF9F6;
+  border: 1px solid #DCD9D1;
+  padding: 1.5rem;
+  transition: all 0.3s ease-in-out;
+}
+
+.book-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+}
+
+.auth-input {
+  background-color: transparent;
+  border: none;
+  border-bottom: 1px solid #DCD9D1;
+  padding: 0.5rem 0;
+  font-family: 'Manrope', sans-serif;
+  font-size: 1rem;
+  width: 100%;
+  transition: border-color 0.3s ease;
+}
+
+.auth-input:focus {
+  outline: none;
+  border-bottom-color: #2C302E;
+}
+
+.auth-label {
+  font-family: 'Manrope', sans-serif;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: #737573;
+  margin-bottom: 0.25rem;
+  display: block;
+}
+
+.page-container {
+  min-height: 100vh;
+  background-color: #F9F6F0;
+}
+
+.content-container {
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .content-container {
+    padding: 0 3rem;
+  }
+}
