@@ -115,6 +115,22 @@ const Upload = () => {
               />
             </div>
 
+             <div className="mb-6">
+              <label className="auth-label" htmlFor="author">
+                City
+              </label>
+              <input
+                type="text"
+                id="author"
+                value={author}
+                onChange={(e) => setAuthor(e.target.value)}
+                className="auth-input"
+                required
+                placeholder="Chandigarh"
+                data-testid="upload-author-input"
+              />
+            </div>
+
             <div className="mb-6">
               <label className="auth-label" htmlFor="description">
                 Description
@@ -129,6 +145,8 @@ const Upload = () => {
                 data-testid="upload-description-input"
               />
             </div>
+
+            
 
             <div className="mb-8">
               <label className="auth-label" htmlFor="file">

@@ -1,14 +1,40 @@
 import React from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { BookOpen, Users, RefreshCw, Heart, ArrowRight } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
+import { useEffect } from "react";
+import { getUserLocation, getCityFromCoords } from "../utils/location";
 
 const Landing = () => {
+  const[city, setCity] = useState("");
+
+  useEffect(() => {
+    const fetchCity = async () => {
+      try {
+        const { lat, lng } = await getUserLocation();
+        const cityName = await getCityFromCoords(lat, lng);
+        setCity(cityName);
+      } catch (error) {
+        console.error("Failed to get user location:", error);
+      }
+    };
+    fetchCity();
+  }, []);
+
+
+
+
   const { user } = useAuth();
 
   return (
     <div className="page-container">
-      <section className="py-20 md:py-32">
+      <div className="text-2xl font-sans text-[#4A4D4A] pt-4 pl-5 w-full bg-[#ebe8b6] rounded-xl px-4 py-4 flex items-center">
+        <span>⟟ City : {city}  
+          <span className='text-sm text-center pl-6'>Chandigarh</span>
+        </span>
+      </div>
+      <section className="py-5 md:py-32">
         <div className="content-container">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-12 items-center">
             <div className="md:col-span-6">
@@ -126,6 +152,19 @@ const Landing = () => {
               Sign Up Free
             </Link>
           )}
+        </div>
+      </section>
+      <section className="py-12 bg-[#dcd88f]">
+        <div className="content-container text-center">
+          <p className="font-sans text-[#000000] mb-1 text-2xl" data-testid="landing-disclaimer-title">
+            DISCLAIMER
+          </p>
+          <p className="text-sm font-sans text-[#4A4D4A] mb-2">
+            No Copyright is violated in this project; all books are uploaded by users and are not stored on our server. We do not host copyrighted material and we encourage users to only upload books they own or have permission to share.
+          </p>
+          <p className="text-sm font-sans text-[#4A4D4A]">
+            &copy; {new Date().getFullYear()} Bookverse. All rights reserved.
+          </p>
         </div>
       </section>
     </div>
